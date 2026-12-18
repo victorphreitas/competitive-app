@@ -14,15 +14,21 @@ Bloqueante (exit 1) se qualquer checagem [FAIL] ocorrer.
 [WARN] = revisão humana obrigatória antes de enviar a executivos.
 Não altera o HTML. Só lê e reporta.
 """
-import argparse, json, re, sys, html as H
+import argparse, json, os, re, sys, html as H
 
 ap = argparse.ArgumentParser()
 ap.add_argument("file")
 ap.add_argument("--old-date", required=True, help="data da coleta ANTERIOR, ex.: 28/09")
 ap.add_argument("--base", help="HTML da versão anterior, para diff de layout")
-ap.add_argument("--chromium", default="/opt/pw-browsers/chromium-1208/chrome-linux64/chrome")
+ap.add_argument("--chromium", help="executável Chromium")
 ap.add_argument("--no-render", action="store_true", help="pula a seção 8 (sem navegador)")
 a = ap.parse_args()
+
+chromium_path = a.chromium or os.environ.get("RADAR_CHROMIUM")
+if chromium_path is None:
+    opt_chromium = "/opt/pw-browsers/chromium-1208/chrome-linux64/chrome"
+    if os.path.exists(opt_chromium):
+        chromium_path = opt_chromium
 
 src = open(a.file, encoding="utf-8").read()
 FAIL, WARN = [], []
@@ -229,7 +235,7 @@ for s in SEGS:
 ok("CO_DATA: 4 segmentos × 3 operadoras × meses conferidos")
 
 # ---------- 8. Render: todas as combinações de filtro ----------
-import os, contextlib
+import contextlib
 _render = not a.no_render
 if a.no_render: warn("--no-render: seção 8 pulada (render, tooltip de dep e Dispersão não testados)")
 else:
@@ -246,7 +252,7 @@ _RS = re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?)")
 def brl(t): return float(t.replace(".", "").replace(",", "."))
 if _render:
   with sync_playwright() as p:
-    kw = {"executable_path": a.chromium} if os.path.exists(a.chromium) else {}
+    kw = {"executable_path": chromium_path} if chromium_path else {}
     b = p.chromium.launch(**kw); pg = b.new_page(viewport={"width": 1500, "height": 1000}); pg.set_default_timeout(5000)
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
