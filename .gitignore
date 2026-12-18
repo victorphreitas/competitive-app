@@ -1,0 +1,59 @@
+# Python virtual environments
+/venv/
+**/venv/
+.venv/
+**/.venv/
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+
+# Generated scraper outputs and logs
+/logs/
+**/logs/
+*.log
+**/output/
+/CSV/
+/JSON/
+
+# Local archive of superseded scripts
+_archive/
+**/_archive/
+run_scrapers.bak_*
+*_antigo.py
+*.bak
+
+# Generated HTML and unused local state
+**/pos.html
+/tim_black_response.html
+**/checkpoint_pos.json
+
+# External BTL workspace is not part of this repository
+/btl/
+
+# Secrets and browser sessions
+.env*
+!.env.example
+!**/.env.example
+**/chrome_profile/
+**/browser_profile/
+**/user_data/
+**/storage_state*.json
+**/*cookies*.json
+**/Cookies
+**/Login Data
+**/Local State
+
+# IDE and operating system files
+.vscode/
+.idea/
+.vs/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Required configuration inputs; keep these tracked
+!scrapers/operadoras/claro/capitais_claro_brasil.json
+!scrapers/operadoras/claro/cities.json
+!scrapers/operadoras/vivo/cidades_capitais.json

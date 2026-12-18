@@ -1,0 +1,245 @@
+{
+    "BR-AC": [
+        {
+            "code": "rio_branco-AC",
+            "name": "RIO BRANCO",
+            "ddd": "68",
+            "isCapitalCity": true,
+            "ibgeCode": 1200401
+        }
+    ],
+    "BR-AL": [
+        {
+            "code": "maceio-AL",
+            "name": "MACEIO",
+            "ddd": "82",
+            "isCapitalCity": true,
+            "ibgeCode": 2704302
+        }
+    ],
+    "BR-AP": [
+        {
+            "code": "macapa-AP",
+            "name": "MACAPA",
+            "ddd": "96",
+            "isCapitalCity": true,
+            "ibgeCode": 1600303
+        }
+    ],
+    "BR-AM": [
+        {
+            "code": "manaus-AM",
+            "name": "MANAUS",
+            "ddd": "92",
+            "isCapitalCity": true,
+            "ibgeCode": 1302603
+        }
+    ],
+    "BR-BA": [
+        {
+            "code": "salvador-BA",
+            "name": "SALVADOR",
+            "ddd": "71",
+            "isCapitalCity": true,
+            "ibgeCode": 2927408
+        }
+    ],
+    "BR-CE": [
+        {
+            "code": "fortaleza-CE",
+            "name": "FORTALEZA",
+            "ddd": "85",
+            "isCapitalCity": true,
+            "ibgeCode": 2304400
+        }
+    ],
+    "BR-DF": [
+        {
+            "code": "brasilia-DF",
+            "name": "BRASILIA",
+            "ddd": "61",
+            "isCapitalCity": true,
+            "ibgeCode": 5300108
+        }
+    ],
+    "BR-ES": [
+        {
+            "code": "vitoria-ES",
+            "name": "VITORIA",
+            "ddd": "27",
+            "isCapitalCity": true,
+            "ibgeCode": 3205309
+        }
+    ],
+    "BR-GO": [
+        {
+            "code": "goiania-GO",
+            "name": "GOIANIA",
+            "ddd": "62",
+            "isCapitalCity": true,
+            "ibgeCode": 5208707
+        }
+    ],
+    "BR-MA": [
+        {
+            "code": "sao_luis-MA",
+            "name": "SAO LUIS",
+            "ddd": "98",
+            "isCapitalCity": true,
+            "ibgeCode": 2111300
+        }
+    ],
+    "BR-MT": [
+        {
+            "code": "cuiaba-MT",
+            "name": "CUIABA",
+            "ddd": "65",
+            "isCapitalCity": true,
+            "ibgeCode": 5103403
+        }
+    ],
+    "BR-MS": [
+        {
+            "code": "campo_grande-MS",
+            "name": "CAMPO GRANDE",
+            "ddd": "67",
+            "isCapitalCity": true,
+            "ibgeCode": 5002704
+        }
+    ],
+    "BR-MG": [
+        {
+            "code": "belo_horizonte-MG",
+            "name": "BELO HORIZONTE",
+            "ddd": "31",
+            "isCapitalCity": true,
+            "ibgeCode": 3106200
+        }
+    ],
+    "BR-PA": [
+        {
+            "code": "belem-PA",
+            "name": "BELEM",
+            "ddd": "91",
+            "isCapitalCity": true,
+            "ibgeCode": 1501402
+        }
+    ],
+    "BR-PB": [
+        {
+            "code": "joao_pessoa-PB",
+            "name": "JOAO PESSOA",
+            "ddd": "83",
+            "isCapitalCity": true,
+            "ibgeCode": 2507507
+        }
+    ],
+    "BR-PR": [
+        {
+            "code": "curitiba-PR",
+            "name": "CURITIBA",
+            "ddd": "41",
+            "isCapitalCity": true,
+            "ibgeCode": 4106902
+        }
+    ],
+    "BR-PE": [
+        {
+            "code": "recife-PE",
+            "name": "RECIFE",
+            "ddd": "81",
+            "isCapitalCity": true,
+            "ibgeCode": 2611606
+        }
+    ],
+    "BR-PI": [
+        {
+            "code": "teresina-PI",
+            "name": "TERESINA",
+            "ddd": "86",
+            "isCapitalCity": true,
+            "ibgeCode": 2211001
+        }
+    ],
+    "BR-RJ": [
+        {
+            "code": "rio_de_janeiro-RJ",
+            "name": "RIO DE JANEIRO",
+            "ddd": "21",
+            "isCapitalCity": true,
+            "ibgeCode": 3304557
+        }
+    ],
+    "BR-RN": [
+        {
+            "code": "natal-RN",
+            "name": "NATAL",
+            "ddd": "84",
+            "isCapitalCity": true,
+            "ibgeCode": 2408102
+        }
+    ],
+    "BR-RS": [
+        {
+            "code": "porto_alegre-RS",
+            "name": "PORTO ALEGRE",
+            "ddd": "51",
+            "isCapitalCity": true,
+            "ibgeCode": 4314902
+        }
+    ],
+    "BR-RO": [
+        {
+            "code": "porto_velho-RO",
+            "name": "PORTO VELHO",
+            "ddd": "69",
+            "isCapitalCity": true,
+            "ibgeCode": 1100205
+        }
+    ],
+    "BR-RR": [
+        {
+            "code": "boa_vista-RR",
+            "name": "BOA VISTA",
+            "ddd": "95",
+            "isCapitalCity": true,
+            "ibgeCode": 1400100
+        }
+    ],
+    "BR-SC": [
+        {
+            "code": "florianopolis-SC",
+            "name": "FLORIANOPOLIS",
+            "ddd": "48",
+            "isCapitalCity": true,
+            "ibgeCode": 4205407
+        }
+    ],
+    "BR-SP": [
+        {
+            "code": "sao_paulo-SP",
+            "name": "SAO PAULO",
+            "ddd": "11",
+            "isCapitalCity": true,
+            "ibgeCode": 3550308
+        }
+    ],
+    "BR-SE": [
+        {
+            "code": "aracaju-SE",
+            "name": "ARACAJU",
+            "ddd": "79",
+            "isCapitalCity": true,
+            "ibgeCode": 2800308
+        }
+    ],
+    "BR-TO": [
+        {
+            "code": "palmas-TO",
+            "name": "PALMAS",
+            "ddd": "63",
+            "isCapitalCity": true,
+            "ibgeCode": 1721000
+        }
+    ]
+}

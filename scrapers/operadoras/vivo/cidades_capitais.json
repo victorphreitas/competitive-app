@@ -1,0 +1,137 @@
+[
+  {
+    "name": "Rio Branco",
+    "uf": "AC",
+    "ddd": 68
+  },
+  {
+    "name": "Maceio",
+    "uf": "AL",
+    "ddd": 82
+  },
+  {
+    "name": "Macapa",
+    "uf": "AP",
+    "ddd": 96
+  },
+  {
+    "name": "Manaus",
+    "uf": "AM",
+    "ddd": 92
+  },
+  {
+    "name": "Salvador",
+    "uf": "BA",
+    "ddd": 71
+  },
+  {
+    "name": "Fortaleza",
+    "uf": "CE",
+    "ddd": 85
+  },
+  {
+    "name": "Brasilia",
+    "uf": "DF",
+    "ddd": 61
+  },
+  {
+    "name": "Vitoria",
+    "uf": "ES",
+    "ddd": 27
+  },
+  {
+    "name": "Goiania",
+    "uf": "GO",
+    "ddd": 62
+  },
+  {
+    "name": "Sao Luis",
+    "uf": "MA",
+    "ddd": 98
+  },
+  {
+    "name": "Cuiaba",
+    "uf": "MT",
+    "ddd": 65
+  },
+  {
+    "name": "Campo Grande",
+    "uf": "MS",
+    "ddd": 67
+  },
+  {
+    "name": "Belo Horizonte",
+    "uf": "MG",
+    "ddd": 31
+  },
+  {
+    "name": "Belem",
+    "uf": "PA",
+    "ddd": 91
+  },
+  {
+    "name": "Joao Pessoa",
+    "uf": "PB",
+    "ddd": 83
+  },
+  {
+    "name": "Curitiba",
+    "uf": "PR",
+    "ddd": 41
+  },
+  {
+    "name": "Recife",
+    "uf": "PE",
+    "ddd": 81
+  },
+  {
+    "name": "Teresina",
+    "uf": "PI",
+    "ddd": 86
+  },
+  {
+    "name": "Rio de Janeiro",
+    "uf": "RJ",
+    "ddd": 21
+  },
+  {
+    "name": "Natal",
+    "uf": "RN",
+    "ddd": 84
+  },
+  {
+    "name": "Porto Alegre",
+    "uf": "RS",
+    "ddd": 51
+  },
+  {
+    "name": "Porto Velho",
+    "uf": "RO",
+    "ddd": 69
+  },
+  {
+    "name": "Boa Vista",
+    "uf": "RR",
+    "ddd": 95
+  },
+  {
+    "name": "Florianopolis",
+    "uf": "SC",
+    "ddd": 48
+  },
+  {
+    "name": "Sao Paulo",
+    "uf": "SP",
+    "ddd": 11
+  },
+  {
+    "name": "Aracaju",
+    "uf": "SE",
+    "ddd": 79
+  },
+  {
+    "name": "Palmas",
+    "uf": "TO",
+    "ddd": 63
+  }
+]
