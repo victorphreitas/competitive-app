@@ -1,11 +1,11 @@
 # SKILL — Atualizar o Radar Competitivo (Competitive BR) · v19
 
-> **Como usar:** anexe **este arquivo + o HTML vigente + os JSONs da coleta + `audit_radar.py`** e diga "atualize".
+> **Como usar:** anexe **este arquivo + o HTML vigente em `dashboard/` + os JSONs da coleta + `dashboard/audit/audit_radar.py`** e diga "atualize".
 > Este arquivo é o contrato de execução. Se conflitar com uma instrução solta do chat, **vale este arquivo**, salvo ordem explícita em contrário.
 
-**Versão de referência:** `dashboard-competitive-br-v35-1611.html` · coleta de **16/11/2026** (85 ofertas) · BTL de 16/11 (67 anúncios de oferta móvel)
+**Versão de referência:** `dashboard/dashboard-competitive-br-v35-1611.html` · coleta de **16/11/2026** (85 ofertas) · BTL de 16/11 (67 anúncios de oferta móvel)
 **Changelog v19 (16/11):** (1) **Template obrigatório de pergunta ao usuário** (§6.1): toda confirmação diz operadora, segmento por extenso, nome/código/preço/GB de → para, o que o dado mostra e as opções com consequência. (2) **Aba BTL** documentada (§4.9 e Fase 6): escopo **só móvel** (Controle, Controle Express, Pós-Pago, Pré-Pago), **sem fibra, casa, empresas ou convergência**; cards "mais agressivas que o site" com link da fonte; regra única `btlAgg()`. (3) Regras novas de oferta: nome + estratégia mudaram = retirada + nova; toggle Anual/Mensal = duas ofertas (§7.2). (4) Faixas e limites do Express atualizados (§4.3). (5) Armadilhas de 16/11 (§10).
-**Changelog v18 (04/11):** Linha do Tempo com **contrato de filtros** (§4.8): "O que mudou", nota da semana e contador seguem Operadora × Segmento do gráfico via `tlScope()`; tooltip de linha/ponto lista **todos** os planos que passam pelo trecho (linhas sobrepostas). Referência: `dashboard-competitive-br-v31-0311.html`.
+**Changelog v18 (04/11):** Linha do Tempo com **contrato de filtros** (§4.8): "O que mudou", nota da semana e contador seguem Operadora × Segmento do gráfico via `tlScope()`; tooltip de linha/ponto lista **todos** os planos que passam pelo trecho (linhas sobrepostas). Referência: `dashboard/dashboard-competitive-br-v31-0311.html`.
 **Changelog v17 (14/10):** linhas adicionais/dependentes no tooltip (campo opcional `dep`, função `depRows()`, §4.7); Claro Pós Família deixou de ser plano no catálogo; correção de base do TIM Fit Anual 1.0; faixas e limites atualizados (§4.3); `audit_radar.py` v17.
 **Responsável:** Victor Luiz Marques De Freitas — TIM Marketing Strategy
 
@@ -20,7 +20,7 @@
 5. **Comunicação factual, sem interpretação (§7).** O material vai para diretoria. Diga **o que mudou**, nunca quem "lidera", quem está "mais caro" ou "o que isso significa". Texto que gera desgaste com a área responsável é erro, mesmo que o número esteja certo.
 6. **Mudança só de nome ou código, sem mudança na oferta = "Sem alterações".** Mantenha o nome antigo no `DB` (§7.2).
 7. **Abrangência confirmada pelo usuário vale sobre o JSON** (ex.: oferta nacional mesmo que o scraper não a veja em todas as UFs). Registre a decisão no relatório.
-8. Rode `audit_radar.py` (versão v17). **Zero FAIL** é condição de entrega. Cada WARN precisa de justificativa no relatório.
+8. Rode `dashboard/audit/audit_radar.py` (versão v17). **Zero FAIL** é condição de entrega. Cada WARN precisa de justificativa no relatório.
 9. A visão **TIM + Pré-Pago da aba Geografia** usa **dado interno** (`DB.clusters_pre_tim`) e mostra **só fato**: cards de oferta por cluster, mapa de oferta por DDD, tabela × mercado e lista de DDDs. **Sem % de base/recarga, sem "Como ler", sem "Leitura executiva"** (§5.2).
 10. Coleta de **mês novo**: `CO_MONTHS` muda o layout do Resumo. **Pare e pergunte** (§6, Fase 3). Decisão de 05/10: manter uma coluna e trocar o rótulo.
 11. Entregue: HTML novo + relatório no formato do §9.
@@ -323,7 +323,7 @@ Troque **apenas** a palavra ou data. Preserve `${…}`, tags `<b>`, aspas e cras
 
 ### Fase 0 — Preparação e inventário
 1. Ler este arquivo inteiro.
-2. Extrair o `DB` pelo delimitador. Rodar `audit_radar.py` no HTML **vigente** para ter a linha de base (deve dar 0 FAIL).
+2. Extrair o `DB` pelo delimitador. Rodar `dashboard/audit/audit_radar.py` no HTML **vigente** para ter a linha de base (deve dar 0 FAIL).
 3. Listar os JSONs recebidos: operadora × segmento × data. **Falta algum par operadora × segmento?** Avisar antes de seguir. Não preencher com a coleta anterior sem declarar.
 4. Por arquivo: contar UFs (esperado 27). Menos de 27 = coleta incompleta, avisar.
 5. Deduplicar por chave estável (nid/offer/SKU). Conteúdo diferente entre UFs = exceção de praça ou erro de coleta: **investigar e reportar, nunca escolher**.
@@ -382,7 +382,7 @@ Percorrer a coluna **F** do §5.1, linha a linha. Para cada uma: atualizado · n
 
 ### Fase 5 — Auditoria final
 ```bash
-python audit_radar.py NOVO.html --old-date DD/MM_ANTERIOR --base HTML_ANTERIOR.html
+python dashboard/audit/audit_radar.py dashboard/NOVO.html --old-date DD/MM_ANTERIOR --base dashboard/HTML_ANTERIOR.html
 ```
 - O audit **não** cobre todas as combinações da Dispersão e do eixo GB da Linha do Tempo. Conferir à parte: Dispersão nas 15 combinações de segmento (nº de pontos = nº de ofertas, com ◀ mín ligado e desligado) e Linha do Tempo nos 4 segmentos × 3 detalhes × 2 eixos (sem NaN).
 - **O que o audit v17 cobre além da v16:** integridade de cada oferta (op, preço > 0, GB inteiro > 0, código e chave sem duplicata); KPIs da Dispersão (toda oferta dentro de `RG`/`AX` do segmento, `AX` coerente com o teto do `RG`, custo/GB recalculado); schema do `dep` e recálculo independente do tooltip (Python × `depRows()` no navegador); textos removidos que não podem voltar; aba Dispersão renderizada sem NaN e com contador numérico. **As 15 combinações da Dispersão com ◀ mín continuam sendo checagem manual.** Sem Chromium/Playwright, a seção de render vira WARN e o resto roda.
@@ -474,7 +474,7 @@ Para **cada** combinação, abra a tela e responda **sim** às perguntas:
 
 ## 9. FORMATO DE ENTREGA
 
-1. **HTML** `dashboard-competitive-br-v{N+1}-{DDMM}.html`. Nunca sobrescrever o anterior.
+1. **HTML** `dashboard/dashboard-competitive-br-v{N+1}-{DDMM}.html`. Nunca sobrescrever o anterior.
 2. **Relatório** (no chat), nesta ordem:
    - **Resultado em uma frase** (ex.: "Coleta de 05/10 aplicada: 3 movimentos (Claro Pré, Vivo Controle, TIM Pós), 0 FAIL no audit.").
    - **Diff de dados** em tabela: Operadora · **Segmento por extenso** · Plano (nome no dashboard) · Tipo · De · Para (incluir mudanças de `dep`). Troca de nome: mostrar **nome antigo → nome novo** na própria linha.
@@ -527,4 +527,4 @@ Para **cada** combinação, abra a tela e responda **sim** às perguntas:
 | Domínio lojavirtualtim.com.br (anúncios Google da TIM) | **Não abre na rede TIM.** Não pedir ao usuário para conferir por esse link; a pendência diz que o preço não foi conferido na página de destino |
 | Fibra e convergência na aba BTL (até a v34) | Removidos na v35 a pedido do usuário: a área não é dona do projeto de convergência. BTL = só móvel (§4.9). Não recriar |
 | Arquivo anexado não era a última versão entregue (16/11) | O usuário anexou a v34 anterior às correções da BTL. Antes de editar, conferir se as últimas decisões já estão no HTML anexado; se não, reaplicar e declarar no relatório |
-| `audit_radar.py` sem Chromium no caminho padrão | Passar `--chromium /opt/pw-browsers/chromium-current/chrome-linux64/chrome` (ou o caminho existente). Sem isso, a seção de render cai |
+| Seleção do Chromium no `audit_radar.py` | A ordem é: argumento `--chromium`; variável `RADAR_CHROMIUM`; `/opt/pw-browsers/...` se o executável existir; por fim, Chromium padrão do Playwright. Use `--chromium` ou `RADAR_CHROMIUM` para priorizar um executável específico. |

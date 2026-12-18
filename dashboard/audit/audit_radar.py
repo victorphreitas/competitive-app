@@ -8,7 +8,7 @@ textos removidos que não podem voltar, render da Dispersão e passos de render
 isolados (um erro não derruba os demais). Todas as checagens da v14 mantidas.
 
 Uso:
-  python audit_radar.py NOVO.html --old-date 28/09 [--base ANTERIOR.html] [--no-render]
+  python dashboard/audit/audit_radar.py dashboard/NOVO.html --old-date 28/09 [--base dashboard/ANTERIOR.html] [--no-render]
 
 Bloqueante (exit 1) se qualquer checagem [FAIL] ocorrer.
 [WARN] = revisão humana obrigatória antes de enviar a executivos.
